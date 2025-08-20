@@ -1937,7 +1937,7 @@ class LazyDesktop(object):
 
 
 class NameGenerator(object):
-    """
+    r"""
     Generates valid names for Open Office.
 
     Keeps track of used names and does not return one value twice.
@@ -1954,7 +1954,7 @@ class NameGenerator(object):
 
     def __call__(self, name):
         name = text_type(name)
-        for char in '[]*?:\/':
+        for char in r'[]*?:\/':
             name = name.replace(char, '')
         for i in itertools.count(1):
             if name:
